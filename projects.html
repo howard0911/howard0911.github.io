@@ -31,6 +31,21 @@
                 <div class="container">
                     <ol class="timeline">
                         <li class="tl-item">
+                            <div class="tl-date">2026.12</div>
+                            <div>
+                                <h3 class="tl-role">Agentic Trading Desk - Multi-Agent Trading System</h3>
+                                <p class="tl-links"><a href="https://github.com/howard0911/agentic_trading" target="_blank">GitHub</a></p>
+                                <ul class="tags"><li class="tag">Multi-Agent Systems</li><li class="tag">Quantitative Finance</li><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Next.js</li><li class="tag">TypeScript</li><li class="tag">LLM App</li><li class="tag">Docker</li></ul>
+                                <ul>
+                                    <li>Built a 24/7 multi-agent trading system spanning crypto spot (Binance.US), US stocks/inverse ETFs (Alpaca), and prediction markets (Kalshi / Polymarket) on a unified ledger, equity curve, and risk engine.</li>
+                                    <li>Designed a staged decision pipeline—zero-cost Python trigger filters, 5-layer CEX market intelligence or a pure-Python CRR binomial/Black-Scholes binary pricer, 1-round bull/bear debate, Chief PM, and an async post-trade reflector storing lessons in SQLite—powered by a Groq multi-model 429-rotation pool with Gemini fallback.</li>
+                                    <li>Enforced deterministic safety guardrails where LLMs only emit Pydantic-validated proposals with no direct execution authority, backed by pure-Python exposure/drawdown circuit breakers, trailing and ATR stops, native Alpaca GTC bracket SL/TP orders, and persistent SQLite kill switches.</li>
+                                    <li>Implemented a 20-second two-way exchange reconciler syncing Alpaca and Kalshi balances and external fills over WebSocket, alongside two-way Telegram alerts and remote /status, /stop, and /resume controls.</li>
+                                    <li>Built a Next.js and React Flow dashboard visualizing the live 8-node agent pipeline, position SL/TP rails, and multi-market watchlists, deployed with HMAC auth, Docker + Caddy auto-HTTPS, SQLite hot backups, and automated CI safety tests.</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="tl-item">
                             <div class="tl-date">2026.11</div>
                             <div>
                                 <h3 class="tl-role">Which Card? - Credit Card Reward Picker</h3>
@@ -40,7 +55,7 @@
                                     <li>Designed and shipped a web app that ranks a user's credit cards for any merchant or category at checkout, factoring in point valuations, quarterly rotating categories, and custom spending categories and points programs.</li>
                                     <li>Built wallet management (catalog/custom cards, editable rules, one-click catalog sync), statement-credit tracking, a wishlist, and in-app outdated-info reporting on top of a Postgres-backed US card catalog and quarterly rotation table that update without a new release.</li>
                                     <li>Added receipt and sign scanning (in-browser QR decoding with Groq vision and Gemini fallback), nearby store discovery via Gemini Google Maps Grounding (~110 m cell cache for 30 minutes), and unknown-merchant classification through Supabase Edge Functions.</li>
-                                    <li>Built a card recommendation workflow with stateless statement import: users upload a credit card statement PDF or screenshot, Gemini extracts categorized monthly spend directly into the calculator (supporting overwrite or multi-card accumulation), and an LLM recommends cards using Groq with Gemini fallback.</li>
+                                    <li>Built a hybrid card recommendation workflow with stateless statement import: Gemini extracts categorized monthly spend from uploaded statement PDFs or screenshots, a rule engine pre-scores a 12-card pool (spend, credits, welcome bonuses, transfer unlocks, 5/24), and Gemini (Groq fallback) reranks the top 5 with strategy diagnosis and watch-outs.</li>
                                     <li>Implemented cross-device sync, multi-provider sign-in (Google, Apple, and Resend-powered email magic links with account linking), and in-app account deletion on Supabase with row-level security on every table, plus a welcome demo and stateless guest mode.</li>
                                     <li>Automated upkeep with GitHub Actions: weekly bonus checks, monthly issuer-page audits (Groq primary with Gemini and Google Search Grounding fallbacks), and quarterly 5% rotation updates auto-apply validated catalog changes with issue reports, alongside daily Resend reminders for credits expiring in 3 days.</li>
                                     <li>Deployed the Expo web build to Vercel with Sentry error reporting, from a single codebase shared with future iOS and Android targets.</li>
@@ -51,13 +66,13 @@
                             <div class="tl-date">2025.11</div>
                             <div>
                                 <h3 class="tl-role">Daily Digest - AI News Summarizer</h3>
-                                <p class="tl-links"><a href="https://github.com/howard0911/news-summary" target="_blank">GitHub</a><a href="https://dailydigest.shenghaupeng.com/" target="_blank">Live Demo</a></p>
-                                <ul class="tags"><li class="tag">AI Product Design</li><li class="tag">LLM App</li><li class="tag">Full-Stack Prototyping</li><li class="tag">Python</li><li class="tag">HTML</li><li class="tag">API Integration</li><li class="tag">Deployment</li></ul>
+                                <p class="tl-links"><a href="https://github.com/howard0911/news-summary" target="_blank">GitHub</a><a href="https://daily-digest.shenghaupeng.com" target="_blank">Live Demo</a></p>
+                                <ul class="tags"><li class="tag">AI Product Design</li><li class="tag">LLM App</li><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Postgres</li><li class="tag">Vercel</li><li class="tag">API Integration</li><li class="tag">Deployment</li></ul>
                                 <ul>
-                                    <li>Designed and shipped a lightweight AI news dashboard that aggregates Google News or curated RSS sources (BBC, CNN, NYT, Guardian, WSJ, etc.) and generates “Today’s Key Points” with bilingual summaries (English + optional Chinese translation) powered by fast Groq LLMs.</li>
-                                    <li>Built a flexible LLM backend with an automatic provider switch (Groq / OpenAI / local Ollama), enabling rapid iteration across models and cost/performance tradeoffs through environment-based configuration.</li>
-                                    <li>Product-designed a modern user experience with responsive UI, dark mode, loading skeleton screens, and city-level geolocation detection to personalize news context (e.g., “Chicago, United States”).</li>
-                                    <li>Productionized the prototype with clear project structure, dependency management, and deployment readiness (Dockerfile + Procfile + start scripts), making the app easy to run locally and deploy to platforms like Railway/Render.</li>
+                                    <li>Designed and shipped a lightweight AI news dashboard that aggregates Google News (by topic and city/region) or curated RSS feeds (BBC, CNN, NYT, Guardian, WSJ, etc.) and generates parallel English and Traditional Chinese summaries.</li>
+                                    <li>Built a Flask LLM router using Groq as primary with automatic Google Gemini API failover (plus OpenAI and local Ollama support), paired with Neon Postgres on Vercel (SQLite locally) for user auth, saved preference history, and notification settings.</li>
+                                    <li>Designed a responsive UI with dark mode, loading skeletons, city-level geolocation detection, and scheduled in-app daily digest notifications powered by Vercel Schedules.</li>
+                                    <li>Migrated and deployed to Vercel with CDN-hosted static assets and Python Fluid Compute Functions under a custom domain.</li>
                                 </ul>
                             </div>
                         </li>
