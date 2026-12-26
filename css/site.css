@@ -366,6 +366,22 @@ h1, h2, h3, h4, h5, h6 { margin: 0; }
 .prose .post-en { margin: 0 0 4px; color: var(--muted); font-style: italic; font-size: 20px; line-height: 1.5; }
 .prose .post-sub { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
 .prose .post-meta { margin: 16px 0 32px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.prose .post-bar {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 10px 24px; margin: 16px 0 32px; padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.prose .post-bar .post-meta { margin: 0; }
+.lang-switch { display: inline-flex; gap: 20px; }
+.lang-btn {
+  padding: 0 0 10px; margin-bottom: -11px;
+  border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted);
+  font-family: var(--font-sans); font-size: 14px; cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.prose .post-lang { counter-reset: section; }
+.prose .post-lang[hidden] { display: none; }
 .prose .cover { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; margin: 0 0 40px; }
 /* Numbered sections: the counter sits outside the heading text, so toc.js only reads the title */
 .prose h2 { counter-increment: section; margin: 2.2em 0 .7em; font-size: 25px; line-height: 1.4; font-weight: 600; }
@@ -374,7 +390,9 @@ h1, h2, h3, h4, h5, h6 { margin: 0; }
   margin-right: 12px; vertical-align: 3px;
   font-family: var(--font-mono); font-size: 14px; font-weight: 400; color: var(--accent);
 }
-.prose .cover + h2 { margin-top: 0; }
+.prose .cover + h2,
+.prose .cover + .post-lang > h2:first-child,
+.prose .post-bar + .post-lang > h2:first-child { margin-top: 0; }
 .prose h3 { margin: 1.8em 0 .5em; font-size: 20px; line-height: 1.45; font-weight: 600; }
 .prose h4, .prose h5, .prose h6 { margin: 1.6em 0 .4em; font-size: 18px; line-height: 1.5; font-weight: 600; }
 .prose p { margin: 0 0 1.2em; }
@@ -468,8 +486,9 @@ h1, h2, h3, h4, h5, h6 { margin: 0; }
   }
 }
 @media (min-width: 761px) {
-  /* Chinese body text sets evenly on wide columns; ragged-right reads better on phones */
+  /* Chinese body text sets evenly on wide columns; ragged-right reads better on phones and in English */
   .prose p { text-align: justify; text-justify: inter-character; }
+  .prose .post-lang[data-lang="en"] p { text-align: left; text-justify: auto; }
 }
 @media (max-width: 960px) {
   .course-grid, .skills, .split { grid-template-columns: 1fr; }
@@ -518,7 +537,7 @@ h1, h2, h3, h4, h5, h6 { margin: 0; }
 @media (pointer: coarse) {
   .icon-btn { width: 44px; height: 44px; }
   .btn { height: 44px; }
-  .chip { padding-top: 12px; }
+  .chip, .lang-btn { padding-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

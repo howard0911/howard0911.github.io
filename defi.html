@@ -30,8 +30,15 @@
                     <h1>去中心化金融(DeFi) 簡介</h1>
                     <p class="post-en" lang="en">An introduction to decentralized finance (DeFi)</p>
                     <p class="post-sub">可能是目前最大最新的金融革命</p>
-                    <p class="post-meta"><time datetime="2022-07-21">2022.07.21</time><span>Howard Peng</span></p>
+                    <div class="post-bar">
+                        <p class="post-meta"><time datetime="2022-07-21">2022.07.21</time><span>Howard Peng</span></p>
+                        <div class="lang-switch" role="group" aria-label="Article language">
+                            <button class="lang-btn" type="button" data-lang-target="zh" aria-pressed="true">中文</button>
+                            <button class="lang-btn" type="button" data-lang-target="en" aria-pressed="false">English</button>
+                        </div>
+                    </div>
                     <img class="cover" src="assets/img/article4-bg.jpg" alt="" />
+                    <div class="post-lang" data-lang="zh" lang="zh-Hant">
                     <h2 class="section-heading">前言</h2>
                     <P>從去年下半年就一直深入研究 DeFi 相關的東西，以下就稍微介紹一下最近研究的東西。但是內容很多，所以會分成多篇分享，如果有時間就會繼續更新。</P>
                     <h2 class="section-heading">什麼是 DeFi？</h2>
@@ -86,6 +93,65 @@
                         <li><i>DeFi未來銀行：可公開驗證、紀錄不可竄改，輕鬆實現跨境交易</i><br>非常深入淺出的一本介紹書，裡面說明了很多概念，很推薦大家讀。</li>
                         <li>近一年的研究心得</li>
                     </ul> 
+                    </div>
+                    <div class="post-lang" data-lang="en" lang="en" hidden>
+                    <h2 class="section-heading">Preface</h2>
+                    <p>I have been studying DeFi deeply since the second half of last year, so here is a brief introduction to what I have been researching. Because the topic is broad, I will split it across multiple posts and keep updating as time permits.</p>
+
+                    <h2 class="section-heading">What Is DeFi?</h2>
+                    <p>DeFi stands for Decentralized Finance—building financial services on smart-contract platforms (such as Ethereum) by composing crypto assets and protocols like building blocks, which is why it is often called "money legos." Operating with decentralized governance, it aims to address traditional finance's slow settlement, high costs, and susceptibility to abuse by centralized institutions or states.</p>
+
+                    <h2 class="section-heading">Current State of DeFi</h2>
+                    <p>Across lending, payments, decentralized exchanges (DEXs), derivatives, asset management, and insurance, DeFi's Total Value Locked (TVL) is currently in a cyclical trough. According to DeFi Pulse data (as of July 21, 2022), TVL stands at $42.5 billion, led by the lending protocol Maker at 18.58% dominance ($7.9B TVL). Beyond Maker, numerous protocols run directly via transparent, open-source smart contracts that execute automatically. Even amid a crypto bear market where capital inflows have dropped sharply from last year, new DeFi protocols continue to launch.</p>
+                    <p>Their traction reflects blockchain security, underlying asset value, and developer ecosystem support. While DeFi's overall footprint is still modest compared to traditional finance, its long-term impact on financial services is substantial—especially as central bank digital currencies (CBDCs) emerge and legacy banks and brokerages face digital transformation.</p>
+                    <img src='assets/img/article4-tvl.png' width="750px" height="400px">
+
+                    <h2 class="section-heading">Advantages of DeFi</h2>
+                    <p>DeFi uses open-source software and distributed networks to turn traditional financial products into trustless, transparent protocols without unnecessary intermediaries. With decentralization at its core, there is no single administrator: participants operate on equal footing, changes require consensus, and the system inherits blockchain properties such as transparency, censorship resistance, and immutability.</p>
+                    <p>Key advantages include permissionless access, self-custody of assets, and eliminating the need for a "trusted third party" while keeping the ledger publicly verifiable.</p>
+                    <p>The biggest difference between DeFi and FinTech lies in the trust model. FinTech layers modern software—or even blockchain—onto existing centralized institutions where humans still control operations and users must trust the provider. DeFi executes core logic directly in open-source smart contracts on-chain, allowing users to verify and trust the architecture itself.</p>
+
+                    <h2 class="section-heading">Examples Across DeFi</h2>
+                    <p>Following DeFi Pulse's taxonomy, here are representative projects across <b>Lending, Swap, Asset Management, and Derivatives</b> (derivatives is the area I have researched most deeply and plan to cover in detail later):</p>
+                    <ol>
+                        <li><b>Lending</b></li>
+                        <p>Case 1: Compound<br>
+                            Compound enables decentralized lending and borrowing through Ethereum smart contracts. Compared to centralized finance, it offers transparent algorithmic interest rates, high privacy, instant borrowing, and no lock-up terms.</p>
+                        <p>Case 2: Aave<br>
+                            Aave is a decentralized lending protocol on Ethereum that lets users borrow, lend, and earn interest on crypto assets without intermediaries, managed entirely by smart contracts rather than a single institution.</p>
+                        <li><b>Swap</b></li>
+                        <p>Case 1: Uniswap<br>
+                            Uniswap is an Ethereum decentralized exchange supporting instant swaps between ETH and ERC-20 tokens. Its defining feature is replacing traditional order books with automated pricing that adjusts dynamically to trades, giving users a quote before submitting a transaction.</p>
+                        <li><b>Asset Management</b></li>
+                        <p>Case 1: PieDAO<br>
+                            PieDAO is a decentralized organization providing governance for tokenized portfolio allocations on Ethereum, broadening market access.</p>
+                        <p>Case 2: Mirror<br>
+                            Mirror Protocol is a synthetic-asset protocol built on Terra that tracks real-world asset prices (such as equities) on-chain by collateralizing Terra's UST stablecoin.</p>
+                        <p>Case 3: Synthetix<br>
+                            Synthetix is an Ethereum protocol for issuing and trading synthetic assets—covering fiat currencies, commodities, equities, and crypto assets like BTC, MKR, and LINK—allowing both long and short exposure on-chain.</p>
+                        <p>Case 4: dHEDGE<br>
+                            dHEDGE is a non-custodial, decentralized asset-management platform on Ethereum where investors allocate funds into transparent on-chain strategies.</p>
+                        <p>Case 5: Set Protocol<br>
+                            Set Protocol is an EVM-based asset-management infrastructure that bundles crypto assets into tokenized baskets—similar to crypto ETFs—issued as ERC-20 Set tokens that automatically replicate a manager's strategy.</p>
+                        <p>Case 6: Enzyme<br>
+                            Enzyme is an Ethereum protocol for decentralized on-chain asset management, letting individuals or entities build, manage, and invest in customized vaults integrated with 200+ tokens and DeFi protocols like Aave and Uniswap.</p>
+                        <li><b>Derivatives</b></li>
+                        <p>Case 1: Primitive<br>
+                            Primitive is a decentralized options protocol that leverages the equivalence between Constant Function Market Makers (CFMMs) and portfolio value functions to replicate Black-Scholes covered-call payoffs (RMM) for hedging.</p>
+                        <p>Case 2: Lyra<br>
+                            Lyra is an AMM-based DeFi options protocol where liquidity providers supply hedging capital and the protocol quotes options prices automatically—allowing traders to buy and sell directly against the AMM without waiting for counterparties on an order book.</p>
+                    </ol>
+                    <p>All of these projects share a common goal: porting core functions of traditional finance onto blockchains to unlock the benefits of decentralization.</p>
+
+                    <h2 class="section-heading">Summary</h2>
+                    <p>Centralized finance suffers from concentrated control, restricted access, inefficiency, poor interoperability, and opacity—the very problems DeFi aims to solve. As decentralized finance and blockchain reshape everyday financial services, more builders and institutions will enter this space. Put simply, DeFi may very well become the bank of the future.</p>
+
+                    <h2 class="section-heading">References</h2>
+                    <ul>
+                        <li><i>DeFi and the Future of Finance (DeFi 未來銀行)</i><br>An accessible and clear introductory book covering core DeFi concepts—highly recommended.</li>
+                        <li>Notes from my past year of research.</li>
+                    </ul>
+                    </div>
 
                     <p>
                         <a href="https://howardpeng911.medium.com/%E5%8E%BB%E4%B8%AD%E5%BF%83%E5%8C%96%E9%87%91%E8%9E%8D-defi-%E7%B0%A1%E4%BB%8B-6af5a4918958">Medium Version</a>

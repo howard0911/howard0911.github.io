@@ -30,13 +30,25 @@
                     <h1>Article Title</h1>
                     <p class="post-en">Optional English title (delete this line if not needed)</p>
                     <p class="post-sub">Optional subtitle (delete this line if not needed)</p>
-                    <p class="post-meta"><time datetime="YYYY-MM-DD">YYYY.MM.DD</time><span>Howard Peng</span></p>
+                    <div class="post-bar">
+                        <p class="post-meta"><time datetime="YYYY-MM-DD">YYYY.MM.DD</time><span>Howard Peng</span></p>
+                        <div class="lang-switch" role="group" aria-label="Article language">
+                            <button class="lang-btn" type="button" data-lang-target="zh" aria-pressed="true">中文</button>
+                            <button class="lang-btn" type="button" data-lang-target="en" aria-pressed="false">English</button>
+                        </div>
+                    </div>
                     <img class="cover" src="assets/img/your-cover.jpg" alt="" />
-                    <p>Intro paragraph...</p>
-                    <h2 class="section-heading">Section heading</h2>
-                    <p>Body text...</p>
+                    <div class="post-lang" data-lang="zh" lang="zh-Hant">
+                        <p>Intro paragraph...</p>
+                        <h2 class="section-heading">Section heading</h2>
+                        <p>Body text...</p>
+                    </div>
+                    <div class="post-lang" data-lang="en" lang="en" hidden>
+                        <p>English intro paragraph...</p>
+                        <h2 class="section-heading">English section heading</h2>
+                        <p>English body text...</p>
+                    </div>
                     <p><a href="https://link-to-original-or-medium">Medium Version</a></p>
-                    <p>Optional notes or credits.</p>
                 </article>
             </div>
         </main>

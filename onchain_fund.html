@@ -30,8 +30,15 @@
                     <h1>Onchain Fund 鏈上基金</h1>
                     <p class="post-en" lang="en">Putting investment funds on the blockchain</p>
                     <p class="post-sub">將基金上鏈的各種可能性討論</p>
-                    <p class="post-meta"><time datetime="2021-07-29">2021.07.29</time><span>Howard Peng</span></p>
+                    <div class="post-bar">
+                        <p class="post-meta"><time datetime="2021-07-29">2021.07.29</time><span>Howard Peng</span></p>
+                        <div class="lang-switch" role="group" aria-label="Article language">
+                            <button class="lang-btn" type="button" data-lang-target="zh" aria-pressed="true">中文</button>
+                            <button class="lang-btn" type="button" data-lang-target="en" aria-pressed="false">English</button>
+                        </div>
+                    </div>
                     <img class="cover" src="assets/img/article8-bg.png" alt="" />
+                    <div class="post-lang" data-lang="zh" lang="zh-Hant">
                     <h2 class="section-heading">前言</h2>
                     <P>數位資產本身具有被整合到廣義經濟下的潛力，藉由可被持續監控的特性，數位資產可以在金融法規的允許下，作為另類投資的資產類別。</P>
                     <p>本報告將以去中心化的數位資產Crypto 20基金與其指數，以及中心化的加密貨幣指數 BGCI 和加密貨幣 ETF，作為相互參照的對象。也會以智能合約的實作可能性進行討論。</p>
@@ -172,6 +179,98 @@
                     <p>以金融工程的觀點，將每個數位資產視為現貨，其衍生品如期貨、選擇權的發展則是自然的。在此基礎上，Crypto ETF未來的發展，就產品面而言，可以理解為幾個進程。</p>
                     <p>首先， Crypto ETF乃是一籃子的加密貨幣的投資組合。當加密貨幣指數的期貨商品成熟後，槓反型的Crypto ETF就呼之欲出；而進一步當加密貨幣的選擇權商品成熟後，以波動為主角的Crypto VIX ETF就會登場。這些不同層次的衍生性商品，形成結構化強健 (robustness) 與「完備性」(completeness) 的市場，可以豐富數位資產的發展條件。</p>
                     <p>顯而易見，傳統金融市場仍需數年的時間才能達成；然而，在無遠弗屆的網路世界中，去中心化金融（Decentralized Finance；DeFi）以一日千里的發展速度，正先試先行這些源自傳統金融文明的結晶，包括傳統金融市場難以施行的一些風險管理的先進方法，或許都可在「美麗新世界」中落地。</p>
+                    </div>
+                    <div class="post-lang" data-lang="en" lang="en" hidden>
+                    <h2 class="section-heading">Preface</h2>
+                    <p>Digital assets have the potential to integrate into the broader economy; because they can be continuously monitored on-chain, they can serve as an alternative asset class under financial regulations.</p>
+                    <p>This report compares a decentralized digital asset fund (Crypto 20) against centralized crypto benchmarks and products such as the Bloomberg Galaxy Crypto Index (BGCI) and Crypto ETFs, and examines how smart contracts and oracles enable on-chain funds.</p>
+
+                    <h2 class="section-heading">Crypto Fund (1): Crypto 20</h2>
+                    <p>"Hold one token for diversified exposure." Crypto 20 is an index-based cryptocurrency portfolio weighted by market capitalization, targeting the top 20 cryptocurrencies. As rankings shift or constituents enter and exit, Crypto 20 rebalances its holdings accordingly.</p>
+                    <p>To prevent any single coin from dominating portfolio risk, each constituent is capped at 10% weight, with weekly rebalancing.</p>
+
+                    <h3>Front-Running Risk in Crypto 20</h3>
+                    <p>The S&amp;P 500 rebalances quarterly and announces additions and removals days ahead; index funds tracking it can lose roughly 0.20–0.28% annually to front-runners. For Crypto 20, even though its index rules are public, several measures mitigate front-running risk:</p>
+                    <ol>
+                        <li>Funds are moved to exchanges 1 to 48 hours before trading so speculators cannot time trades by watching hot wallets.</li>
+                        <li>Weekly rebalancing leaves ample flexibility for staggered execution.</li>
+                        <li>Trades are split across multiple exchanges.</li>
+                        <li>Orders are executed at varying points during the rebalance window to avoid predictability.</li>
+                    </ol>
+                    <p>Why Crypto 20 chose Ethereum as its platform:</p>
+                    <ol>
+                        <li>Security and stability compared to launching a standalone chain.</li>
+                        <li>Mature client tooling and ecosystem support.</li>
+                        <li>High liquidity and direct convertibility with ETH.</li>
+                        <li>Well-established ERC-20 infrastructure for exchange listings.</li>
+                        <li>Smart contracts provide a transparent liquidation mechanism.</li>
+                    </ol>
+
+                    <h3>The C20 Token</h3>
+                    <p>Crypto 20 issues the ERC-20 token C20, backed directly by the underlying top-20 crypto portfolio and its Net Asset Value (NAV). Holders can trade C20 at any time with transparent on-chain holdings and smart-contract liquidation. By automating portfolio construction and rebalancing without broker, advisory, or exit fees, Crypto 20 lowers its annual operating fee to 0.5%—far below the typical 3% industry average.</p>
+                    <p>Weights exceeding the 10% cap are iteratively scaled down using constituent capping factors until every asset complies with the cap.</p>
+
+                    <h3>Crypto 20 Constituent Capping Factor</h3>
+                    <p>Crypto 20 applies FTSE Russell's capping methodology, computing each constituent capping factor c_i as follows:</p>
+                    <img src='assets/img/article8-c20-coef.png' width="650px" height="330px">
+
+                    <h2 class="section-heading">Crypto Index (2): Bloomberg Galaxy Crypto Index (BGCI)</h2>
+                    <p>The Bloomberg Galaxy Crypto Index (BGCI) is a USD-denominated benchmark co-developed by Bloomberg Index Services and Galaxy Digital Capital Management under Bloomberg's governance and oversight committees, measuring the performance of a basket of major USD-traded cryptocurrencies.</p>
+                    <p>Bloomberg constructs the index around four principles:</p>
+                    <ol>
+                        <li><b>Data Integrity:</b> Pricing sources are vetted for liquidity, reliability, and risk.</li>
+                        <li><b>Diversification:</b> No single constituent may exceed 30% or contribute less than 1% of index market cap.</li>
+                        <li><b>Representativeness:</b> Captures the broader crypto market.</li>
+                        <li><b>Continuity:</b> Responds to market shifts without abruptly distorting index characteristics.</li>
+                    </ol>
+                    <p>Key BGCI features include USD pricing, Bloomberg Crypto Price Fixings (CFIX) for daily closes alongside real-time per-second pricing, monthly rebalancing and reconstitution, and a rules-based methodology requiring at least two vetted pricing sources (with AML/KYC compliance), $2M+ median daily volume over 30 days, free-floating prices (excluding stablecoins), three consecutive months of eligibility, and a cap of the top 12 assets by market cap.</p>
+
+                    <h3>BGCI Index Fund</h3>
+                    <p>The Galaxy Crypto Index Fund passively tracks BGCI, capturing broad crypto asset-class growth via its largest and most liquid USD markets.</p>
+                    <img src='assets/img/article8-index-weight.png' width="570px" height="350px">
+                    <p>Source: Bloomberg Galaxy Crypto Index fact sheet</p>
+
+                    <h3>Evolution of Crypto ETFs</h3>
+                    <p>North American Crypto ETF applications started as early as 2013 and faced repeated rejections citing potential market manipulation, extreme volatility, and immature custody infrastructure. In February 2021, Ontario's OSC approved three Bitcoin ETFs—Purpose (BTCC), Evolve (EBIT), and CI Galaxy (BTCX)—while major US exchanges (NYSE, CBOE, Nasdaq) also filed with the SEC as institutional interest accelerated.</p>
+
+                    <h2 class="section-heading">Tokenized Stocks ETF</h2><br>
+                    <h3>Diversifying Crypto Portfolios</h3>
+                    <p>Combining only cryptocurrencies and fixed income is rarely enough: Bitcoin is highly volatile and tightly correlated with altcoins, so crypto-only allocations tend to rise and fall together. <b><i>Adding tokenized stocks can make a portfolio far more resilient.</i></b></p>
+
+                    <h3>What Are Tokenized Stocks?</h3>
+                    <img src='assets/img/article8-ftx.png' width="570px" height="200px">
+                    <p>Tokens represent digital property rights on a blockchain—not only for payments or value storage, but also for claims on real-world equities, dividends, or interest. Before FTX's collapse (note added 08/06/23), exchanges like Binance and FTX offered over 100 tokenized equities, ETFs, and futures:</p>
+                    <img src='assets/img/article8-tokenized.png' width="700px" height="350px">
+                    <p>Comparison between traditional/US brokers (like eToro) and crypto exchanges (such as FTX):</p>
+                    <img src='assets/img/article8-comparison.png' width="800px" height="380px">
+                    <br>
+                    <br>
+                    <h3>Exchange + Regulated Broker + Tokenization Partner</h3>
+                    <p>FTX (prior to its collapse) partnered with German regulated investment firm CM-Equity and tokenization provider Digital Assets AG to list tokenized US equities including TSLA, AAPL, AMZN, FB, NFLX, GOOG, and SPY. Users completed CM-Equity KYC, trades were custodied by a regulated third party, and holders received economic rights such as dividends and stock splits (though voting rights remained with CM-Equity).</p>
+
+                    <h2 class="section-heading">Centralized Oracles &amp; Decentralized Oracle (Witnet)</h2>
+                    <p>Deterministic smart contracts on a blockchain cannot directly call non-deterministic Web APIs. An <b>Oracle</b> bridges external data onto the chain; once written on-chain, the data becomes deterministic for any given block number.</p>
+
+                    <h3>Implementation Pattern</h3>
+                    <p>A simple centralized oracle deploys an Oracle smart contract on Ethereum and runs an external daemon (e.g., on AWS EC2 with a signing key) listening for contract events, fetching Web APIs, and calling back into the contract with the result:</p>
+                    <img src='assets/img/article8-oracle.png' width="750px" height="350px">
+                    <br>
+                    <br>
+                    <h3>Oraclize / Provable</h3>
+                    <p>Hosted oracle services like Oraclize (rebranded as Provable) generalize this daemon pattern so contracts can specify external queries and parsing instructions directly.</p>
+
+                    <h3>Witnet</h3>
+                    <p>Witnet is a decentralized oracle blockchain whose nodes retrieve, verify, and relay external data to other chains. Using cryptographic sortition and a reputation system, nodes do not know their assignments ahead of time and face penalties for dishonest reporting—eliminating the single point of failure inherent in centralized oracles.</p>
+
+                    <h2 class="section-heading">Comparison &amp; Competitive Advantages</h2>
+                    <p><b>Q: What is the advantage of investing in Crypto ETFs on-chain?</b></p>
+                    <p>A: On-chain Crypto ETFs represent native direct finance with lower intermediation costs, whereas traditional Crypto ETFs carry higher fees from fund intermediaries in exchange for stronger regulatory investor protections.</p>
+                    <p><b>Q: What is the advantage of on-chain Tokenized Stock ETFs?</b></p>
+                    <p>A: They enable borderless, 24/7 cross-asset portfolio construction backed by regulated custodians and brokers—letting crypto holders participate directly in real-economy equities rather than pure price speculation.</p>
+
+                    <h2 class="section-heading">Conclusion</h2>
+                    <p>From a financial-engineering perspective, once digital assets are treated as spot instruments, derivatives like futures and options naturally follow. As crypto index futures mature, leveraged and inverse Crypto ETFs emerge; as options mature, volatility products like a Crypto VIX ETF become possible—gradually building a robust and complete market. While traditional markets may take years to get there, DeFi is rapidly experimenting with and implementing these financial building blocks on-chain.</p>
+                    </div>
                     <p>
                         <a href="https://howardpeng911.medium.com/onchain-fund-%E9%8F%88%E4%B8%8A%E5%9F%BA%E9%87%91-a40a88f70991">Medium Version</a>
                     </p>
