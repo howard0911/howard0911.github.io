@@ -13,7 +13,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
-        <link href="css/site.css" rel="stylesheet" />
+        <link href="css/site.css?v=20261229" rel="stylesheet" />
         <script src="js/theme.js"></script>
     </head>
     <body>
@@ -37,11 +37,25 @@
                                 <p class="tl-links"><a href="https://github.com/howard0911/agentic_trading" target="_blank">GitHub</a></p>
                                 <ul class="tags"><li class="tag">Multi-Agent Systems</li><li class="tag">Quantitative Finance</li><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Next.js</li><li class="tag">TypeScript</li><li class="tag">LLM App</li><li class="tag">Docker</li></ul>
                                 <ul>
-                                    <li>Built a 24/7 multi-agent trading system spanning crypto spot (Binance.US), US stocks/inverse ETFs (Alpaca), and prediction markets (Kalshi / Polymarket) on a unified ledger, equity curve, and risk engine.</li>
-                                    <li>Designed a staged decision pipeline—zero-cost Python trigger filters, 5-layer CEX market intelligence or a pure-Python CRR binomial/Black-Scholes binary pricer, 1-round bull/bear debate, Chief PM, and an async post-trade reflector storing lessons in SQLite—powered by a Groq multi-model 429-rotation pool with Gemini fallback.</li>
-                                    <li>Enforced deterministic safety guardrails where LLMs only emit Pydantic-validated proposals with no direct execution authority, backed by pure-Python exposure/drawdown circuit breakers, trailing and ATR stops, native Alpaca GTC bracket SL/TP orders, and persistent SQLite kill switches.</li>
-                                    <li>Implemented a 20-second two-way exchange reconciler syncing Alpaca and Kalshi balances and external fills over WebSocket, alongside two-way Telegram alerts and remote /status, /stop, and /resume controls.</li>
-                                    <li>Built a Next.js and React Flow dashboard visualizing the live 8-node agent pipeline, position SL/TP rails, and multi-market watchlists, deployed with HMAC auth, Docker + Caddy auto-HTTPS, SQLite hot backups, and automated CI safety tests.</li>
+                                    <li><strong>Multi-Market Unified Engine:</strong> 24/7 trading across 14 crypto spot pairs (Binance.US), 20+ US stocks and leveraged/inverse ETFs (Alpaca + dynamic Finviz momentum screener), and prediction markets (Kalshi / Polymarket) sharing one ledger, equity curve, and risk engine.</li>
+                                    <li><strong>Quant-First + Single-Call AI Veto Pipeline</strong> (~75% fewer LLM calls):
+                                        <ul>
+                                            <li>Deterministic entries and SL/TP from 3 walk-forward validated Python strategies (84-backtest tournament: 4H Bollinger reversion, 1D Connors RSI-2, 1H trend pullback) plus a zero-LLM CRR binomial/Black-Scholes binary pricer.</li>
+                                            <li>Single-call AI Veto Officer (Groq 429-rotation pool with Gemini fallback) reviews 7-layer free intelligence—SEC EDGAR Form 4/8-K filings, US macro VIX/10Y yields, orderbooks, and news—to approve, halve, or veto black-swan risks, paired with an async post-trade reflector.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Portfolio Sizing &amp; Deterministic Guardrails:</strong>
+                                        <ul>
+                                            <li>skfolio Hierarchical Risk Parity (HRP) small-bet sizing (5% single-trade cap, up to 15 positions, 75% combined exposure cap) and an offline QuantStats tearsheet lab.</li>
+                                            <li>Pure-Python drawdown/API circuit breakers, fast trailing stops, native Alpaca GTC bracket SL/TP orders, and persistent SQLite kill switches.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Live Sync, Terminal UI &amp; Deployment:</strong>
+                                        <ul>
+                                            <li>20-second two-way Alpaca/Kalshi reconciler over WebSocket, plus two-way Telegram alerts and remote /status, /stop, and /resume controls.</li>
+                                            <li>Next.js and React Flow 8-node decision dashboard deployed with HMAC auth, Docker + Caddy auto-HTTPS, SQLite hot backups, and 15 automated CI safety tests.</li>
+                                        </ul>
+                                    </li>
                                 </ul>
                             </div>
                         </li>
@@ -52,13 +66,25 @@
                                 <p class="tl-links"><a href="https://whichcard.shenghaupeng.com/" target="_blank">Live Demo</a></p>
                                 <ul class="tags"><li class="tag">Product Design</li><li class="tag">Expo</li><li class="tag">React Native</li><li class="tag">TypeScript</li><li class="tag">Supabase</li><li class="tag">LLM App</li><li class="tag">GitHub Actions</li><li class="tag">Deployment</li></ul>
                                 <ul>
-                                    <li>Designed and shipped a web app that ranks a user's credit cards for any merchant or category at checkout, factoring in point valuations, quarterly rotating categories, and custom spending categories and points programs.</li>
-                                    <li>Built wallet management (catalog/custom cards, editable rules, one-click catalog sync), statement-credit tracking, a wishlist, and in-app outdated-info reporting on top of a Postgres-backed US card catalog and quarterly rotation table that update without a new release.</li>
-                                    <li>Added receipt and sign scanning (in-browser QR decoding with Groq vision and Gemini fallback), nearby store discovery via Gemini Google Maps Grounding (~110 m cell cache for 30 minutes), and unknown-merchant classification through Supabase Edge Functions.</li>
-                                    <li>Built a hybrid card recommendation workflow with stateless statement import: Gemini extracts categorized monthly spend from uploaded statement PDFs or screenshots, a rule engine pre-scores a 12-card pool (spend, credits, welcome bonuses, transfer unlocks, 5/24), and Gemini (Groq fallback) reranks the top 5 with strategy diagnosis and watch-outs.</li>
-                                    <li>Implemented cross-device sync, multi-provider sign-in (Google, Apple, and Resend-powered email magic links with account linking), and in-app account deletion on Supabase with row-level security on every table, plus a welcome demo and stateless guest mode.</li>
-                                    <li>Automated upkeep with GitHub Actions: weekly bonus checks, monthly issuer-page audits (Groq primary with Gemini and Google Search Grounding fallbacks), and quarterly 5% rotation updates auto-apply validated catalog changes with issue reports, alongside daily Resend reminders for credits expiring in 3 days.</li>
-                                    <li>Deployed the Expo web build to Vercel with Sentry error reporting, from a single codebase shared with future iOS and Android targets.</li>
+                                    <li><strong>Checkout Ranking &amp; Wallet Management:</strong>
+                                        <ul>
+                                            <li>Ranks a user's credit cards for any merchant or category at checkout, factoring in point valuations, quarterly rotating categories, and custom spending categories and points programs.</li>
+                                            <li>Interactive 3D wallet card deck, editable reward rules, one-click catalog sync, Chase 5/24 slot tracking, annual-fee keep/downgrade reviews, statement-credit tracking, wishlist, shareable annual rewards summary poster, and in-app outdated-info/feedback reporting.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>AI Scanning, Discovery &amp; Hybrid Recommendations:</strong>
+                                        <ul>
+                                            <li>Receipt/sign scanning (in-browser QR decoding with Groq vision and Gemini fallback), nearby store discovery via Gemini Google Maps Grounding (~110 m cell cache), and unknown-merchant classification via Supabase Edge Functions with per-account atomic AI quotas, IP rate limiting, and strict CORS.</li>
+                                            <li>Privacy-first statement import and card recommender: web PDFs are parsed and redacted locally in the browser (pdfjs-dist) so raw PDFs are never uploaded, a rule engine pre-scores a 12-card pool, and Gemini (Groq fallback) reranks the top 5 with strategy diagnosis and watch-outs.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Sync, Automation &amp; Deployment:</strong>
+                                        <ul>
+                                            <li>Cross-device Supabase sync with row-level security, multi-provider sign-in (Google, Apple, Resend email magic links with account linking), in-app account deletion, 3D welcome showcase, and guest localStorage persistence that merges on sign-in.</li>
+                                            <li>GitHub Actions upkeep: weekly bonus checks, monthly issuer-page audits (Groq + Gemini/Google Search Grounding fallbacks), quarterly 5% rotation updates to Postgres without a release, weekly feedback digests, and daily Resend credit-expiry reminders.</li>
+                                            <li>Expo web build deployed to Vercel with build-time static SEO guides, anonymous Vercel Analytics funnel tracking, and Sentry error reporting (shared codebase for future iOS/Android).</li>
+                                        </ul>
+                                    </li>
                                 </ul>
                             </div>
                         </li>
