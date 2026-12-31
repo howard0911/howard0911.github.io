@@ -66,23 +66,23 @@
                                 <p class="tl-links"><a href="https://whichcard.shenghaupeng.com/" target="_blank">Product Link</a></p>
                                 <ul class="tags"><li class="tag">Product Design</li><li class="tag">Expo</li><li class="tag">React Native</li><li class="tag">TypeScript</li><li class="tag">Supabase</li><li class="tag">LLM App</li><li class="tag">GitHub Actions</li><li class="tag">Deployment</li></ul>
                                 <ul>
-                                    <li><strong>Checkout Ranking &amp; Wallet Management:</strong>
+                                    <li><strong>Checkout Ranking &amp; Wallet Tools:</strong>
                                         <ul>
-                                            <li>Ranks a user's credit cards for any merchant or category at checkout, factoring in point valuations, quarterly rotating categories, and custom spending categories and points programs.</li>
-                                            <li>Interactive 3D wallet card deck, editable reward rules, one-click catalog sync, Chase 5/24 slot tracking, annual-fee keep/downgrade reviews, statement-credit tracking, wishlist, shareable annual rewards summary poster, and in-app outdated-info/feedback reporting.</li>
+                                            <li>Ranks cards at checkout by point valuations, quarterly 5% rotations, merchant offers, travel mode (FX fees), transfer partners, and custom categories/programs.</li>
+                                            <li>3D card deck, one-click catalog sync, Chase 5/24 tracker, annual-fee reviews, wallet health score, swipe autopsy, P2 cheat sheet, credit tracking, wishlist, and shareable annual summary poster.</li>
                                         </ul>
                                     </li>
-                                    <li><strong>AI Scanning, Discovery &amp; Hybrid Recommendations:</strong>
+                                    <li><strong>AI Scanning &amp; Hybrid Recommendations:</strong>
                                         <ul>
-                                            <li>Receipt/sign scanning (in-browser QR decoding with Groq vision and Gemini fallback), nearby store discovery via Gemini Google Maps Grounding (~110 m cell cache), and unknown-merchant classification via Supabase Edge Functions with per-account atomic AI quotas, IP rate limiting, and strict CORS.</li>
-                                            <li>Privacy-first statement import and card recommender: web PDFs are parsed and redacted locally in the browser (pdfjs-dist) so raw PDFs are never uploaded, a rule engine pre-scores a 12-card pool, and Gemini (Groq fallback) reranks the top 5 with strategy diagnosis and watch-outs.</li>
+                                            <li>Receipt/sign scanning (in-browser QR + Groq/Gemini vision), nearby stores via Gemini Google Maps Grounding, and unknown-merchant classification via Supabase Edge Functions with atomic AI quotas and IP rate limiting.</li>
+                                            <li>Privacy-first recommender: local in-browser PDF parsing/redaction (pdfjs-dist), 12-card rule-engine pre-scoring, and Gemini (Groq fallback) top-5 reranking with strategy diagnosis.</li>
                                         </ul>
                                     </li>
                                     <li><strong>Sync, Automation &amp; Deployment:</strong>
                                         <ul>
-                                            <li>Cross-device Supabase sync with row-level security, multi-provider sign-in (Google, Apple, Resend email magic links with account linking), in-app account deletion, 3D welcome showcase, and guest localStorage persistence that merges on sign-in.</li>
-                                            <li>GitHub Actions upkeep: weekly bonus checks, monthly issuer-page audits (Groq + Gemini/Google Search Grounding fallbacks), quarterly 5% rotation updates to Postgres without a release, weekly feedback digests, and daily Resend credit-expiry reminders.</li>
-                                            <li>Expo web build deployed to Vercel with build-time static SEO guides, anonymous Vercel Analytics funnel tracking, and Sentry error reporting (shared codebase for future iOS/Android).</li>
+                                            <li>Instant opens via stale-while-revalidate caching, Supabase RLS sync, Google/Apple/Resend email OTP sign-in, and guest localStorage merge.</li>
+                                            <li>GitHub Actions automate weekly bonus checks, monthly issuer audits (Groq + Gemini Search Grounding), quarterly 5% rotations, and daily Resend credit-expiry reminders.</li>
+                                            <li>Deployed to Vercel with static SEO guides, Vercel Analytics, and Sentry, alongside native iOS config from the shared Expo codebase.</li>
                                         </ul>
                                     </li>
                                 </ul>
@@ -95,10 +95,23 @@
                                 <p class="tl-links"><a href="https://github.com/howard0911/news-summary" target="_blank">GitHub</a><a href="https://dailydigest.shenghaupeng.com" target="_blank">Product Link</a></p>
                                 <ul class="tags"><li class="tag">AI Product Design</li><li class="tag">LLM App</li><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Postgres</li><li class="tag">Vercel</li><li class="tag">API Integration</li><li class="tag">Deployment</li></ul>
                                 <ul>
-                                    <li>Designed and shipped a lightweight AI news dashboard that aggregates Google News (by topic and city/region) or curated RSS feeds (BBC, CNN, NYT, Guardian, WSJ, etc.) and generates parallel English and Traditional Chinese summaries.</li>
-                                    <li>Built a Flask LLM router using Groq as primary with automatic Google Gemini API failover (plus OpenAI and local Ollama support), paired with Neon Postgres on Vercel (SQLite locally) for user auth, saved preference history, and notification settings.</li>
-                                    <li>Designed a responsive UI with dark mode, loading skeletons, city-level geolocation detection, and scheduled in-app daily digest notifications powered by Vercel Schedules.</li>
-                                    <li>Migrated and deployed to Vercel with CDN-hosted static assets and Python Fluid Compute Functions under a custom domain.</li>
+                                    <li><strong>Grounded News Briefings:</strong>
+                                        <ul>
+                                            <li>Aggregates Google News (topic + city) and curated RSS feeds with headline deduplication, clickable source citations, and English/Traditional Chinese summaries.</li>
+                                            <li>Interactive UI with one-tap topic chips, geolocation detection, dark mode, and one-click copy/share.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>LLM Router &amp; Scheduled Delivery:</strong>
+                                        <ul>
+                                            <li>Flask backend with Groq primary + Gemini failover (plus OpenAI/Ollama) and Neon Postgres (SQLite locally) for auth, saved preferences, and notifications.</li>
+                                            <li>Vercel Schedules trigger branded Resend daily email digests and in-app notifications on each user's schedule.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Deployment:</strong>
+                                        <ul>
+                                            <li>Hosted on Vercel (CDN static assets + Python Fluid Compute) under a custom domain with SEO metadata, sitemap, and robots.txt.</li>
+                                        </ul>
+                                    </li>
                                 </ul>
                             </div>
                         </li>
